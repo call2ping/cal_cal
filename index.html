@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>Cal Cal — ถ่ายรูปอาหาร นับแคลอรี่</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🍱 Cal Cal</h1>
+    <button id="settingsBtn" class="icon-btn" aria-label="ตั้งค่า">⚙️</button>
+  </header>
+
+  <main>
+    <!-- Daily summary -->
+    <section class="card summary">
+      <div class="summary-row">
+        <div>
+          <div class="label">วันนี้กินไปแล้ว</div>
+          <div class="big"><span id="todayKcal">0</span> <small>kcal</small></div>
+        </div>
+        <div class="goal">
+          <div class="label">เป้าหมาย</div>
+          <div><span id="goalKcal">2000</span> kcal</div>
+        </div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="label" id="remainText"></div>
+    </section>
+
+    <!-- Camera -->
+    <section class="card">
+      <div class="camera-box" id="cameraBox">
+        <video id="video" playsinline muted autoplay hidden></video>
+        <img id="preview" alt="รูปอาหาร" hidden />
+        <div id="placeholder" class="placeholder">
+          <div class="ph-icon">📷</div>
+          <div>ถ่ายรูปอาหารเพื่อคำนวณแคลอรี่</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="startCamBtn" class="btn primary">📷 เปิดกล้อง</button>
+        <button id="snapBtn" class="btn primary" hidden>⭕ ถ่ายรูป</button>
+        <label class="btn secondary">
+          🖼️ เลือกรูป
+          <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
+        </label>
+      </div>
+      <textarea id="hint" rows="2" placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ) เช่น ข้าว 1 จานใหญ่, ไม่ใส่น้ำตาล"></textarea>
+      <button id="analyzeBtn" class="btn primary wide" disabled>🔍 วิเคราะห์แคลอรี่</button>
+    </section>
+
+    <!-- Result -->
+    <section class="card" id="resultCard" hidden>
+      <h2>ผลการวิเคราะห์</h2>
+      <div id="resultBody"></div>
+    </section>
+
+    <!-- Log -->
+    <section class="card">
+      <div class="log-head">
+        <h2>บันทึกวันนี้</h2>
+        <button id="clearLogBtn" class="link-btn">ล้าง</button>
+      </div>
+      <ul id="logList" class="log-list"></ul>
+      <p id="logEmpty" class="muted">ยังไม่มีรายการ</p>
+    </section>
+
+    <p class="disclaimer">ค่าแคลอรี่เป็นการประมาณจาก AI อาจคลาดเคลื่อนได้ ไม่ใช่คำแนะนำทางการแพทย์</p>
+  </main>
+
+  <!-- Settings dialog -->
+  <dialog id="settingsDlg">
+    <form method="dialog" class="dlg">
+      <h2>ตั้งค่า</h2>
+      <label>Anthropic API Key
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-ant-..." />
+      </label>
+      <p class="muted small">คีย์ถูกเก็บเฉพาะในเบราว์เซอร์ของคุณ (localStorage) และส่งตรงไปที่ api.anthropic.com เท่านั้น
+        สร้างคีย์ได้ที่ <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a></p>
+      <label>เป้าหมายแคลอรี่ต่อวัน (kcal)
+        <input id="goalInput" type="number" min="500" max="10000" step="50" />
+      </label>
+      <div class="btn-row">
+        <button value="cancel" class="btn secondary">ยกเลิก</button>
+        <button id="saveSettingsBtn" value="save" class="btn primary">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <canvas id="canvas" hidden></canvas>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
