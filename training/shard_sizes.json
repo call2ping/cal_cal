@@ -1,0 +1,19 @@
+{
+ "thfood/test-00000-of-00001-6d373025c86f0bd2.parquet": 426214228,
+ "thfood/train-00000-of-00004-23c16aa1ab00b30b.parquet": 560400067,
+ "thfood/train-00001-of-00004-d08e1d1df1c70fcd.parquet": 563171200,
+ "thfood/train-00002-of-00004-913bb8650d018827.parquet": 560254685,
+ "thfood/train-00003-of-00004-85a05982403a4770.parquet": 699745075,
+ "thfood/val-00000-of-00001-53e00a412e320f47.parquet": 315912834,
+ "food101/train-00000-of-00008.parquet": 489582959,
+ "food101/train-00001-of-00008.parquet": 464225341,
+ "food101/train-00002-of-00008.parquet": 472211726,
+ "food101/train-00003-of-00008.parquet": 463644865,
+ "food101/train-00004-of-00008.parquet": 475091267,
+ "food101/train-00005-of-00008.parquet": 469875468,
+ "food101/train-00006-of-00008.parquet": 478240948,
+ "food101/train-00007-of-00008.parquet": 485648421,
+ "food101/validation-00000-of-00003.parquet": 422634283,
+ "food101/validation-00001-of-00003.parquet": 413147844,
+ "food101/validation-00002-of-00003.parquet": 425669186
+}

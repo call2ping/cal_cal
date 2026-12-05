@@ -1,1 +1,7 @@
 .claude/
+training/data/
+training/.venv/
+training/features/
+__pycache__/
+training/wheels/
+training/models/

@@ -50,8 +50,13 @@
           <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
         </label>
       </div>
-      <textarea id="hint" rows="2" placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ) เช่น ข้าว 1 จานใหญ่, ไม่ใส่น้ำตาล"></textarea>
-      <button id="analyzeBtn" class="btn primary wide" disabled>🔍 วิเคราะห์แคลอรี่</button>
+      <button id="analyzeBtn" class="btn primary wide" disabled>🔍 คำนวณแคลอรี่</button>
+      <p id="modelStatus" class="muted small center"></p>
+      <details id="claudeBox" class="claude-box" hidden>
+        <summary>🤖 วิเคราะห์ละเอียดด้วย Claude (ใช้ API key)</summary>
+        <textarea id="hint" rows="2" placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ) เช่น ข้าว 1 จานใหญ่, ไม่ใส่น้ำตาล"></textarea>
+        <button id="claudeBtn" class="btn secondary wide" disabled>วิเคราะห์ด้วย Claude</button>
+      </details>
     </section>
 
     <!-- Result -->
@@ -70,21 +75,23 @@
       <p id="logEmpty" class="muted">ยังไม่มีรายการ</p>
     </section>
 
-    <p class="disclaimer">ค่าแคลอรี่เป็นการประมาณจาก AI อาจคลาดเคลื่อนได้ ไม่ใช่คำแนะนำทางการแพทย์</p>
+    <p class="disclaimer">ค่าแคลอรี่เป็นค่าประมาณต่อ 1 ที่ทั่วไป อาจคลาดเคลื่อนได้ ไม่ใช่คำแนะนำทางการแพทย์<br />
+      รูปถ่ายประมวลผลในเครื่องของคุณ ไม่ถูกส่งออกไปไหน (ยกเว้นเมื่อเลือกใช้ Claude)</p>
   </main>
 
   <!-- Settings dialog -->
   <dialog id="settingsDlg">
     <form method="dialog" class="dlg">
       <h2>ตั้งค่า</h2>
-      <label>Anthropic API Key
-        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-ant-..." />
-      </label>
-      <p class="muted small">คีย์ถูกเก็บเฉพาะในเบราว์เซอร์ของคุณ (localStorage) และส่งตรงไปที่ api.anthropic.com เท่านั้น
-        สร้างคีย์ได้ที่ <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a></p>
       <label>เป้าหมายแคลอรี่ต่อวัน (kcal)
         <input id="goalInput" type="number" min="500" max="10000" step="50" />
       </label>
+      <label>Anthropic API Key (ไม่บังคับ)
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-ant-..." />
+      </label>
+      <p class="muted small">แอปใช้โมเดลที่ทำงานในเครื่องได้เลยโดยไม่ต้องมีคีย์ ใส่คีย์เฉพาะถ้าต้องการให้ Claude วิเคราะห์ละเอียดเพิ่ม
+        คีย์ถูกเก็บในเบราว์เซอร์นี้เท่านั้นและส่งตรงไปที่ api.anthropic.com
+        (สร้างได้ที่ <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>)</p>
       <div class="btn-row">
         <button value="cancel" class="btn secondary">ยกเลิก</button>
         <button id="saveSettingsBtn" value="save" class="btn primary">บันทึก</button>
@@ -92,6 +99,7 @@
     </form>
   </dialog>
 
+  <datalist id="foodList"></datalist>
   <canvas id="canvas" hidden></canvas>
   <script type="module" src="app.js"></script>
 </body>
